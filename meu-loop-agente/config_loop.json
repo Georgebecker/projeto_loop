@@ -1,6 +1,7 @@
 {
   "agente": {
-    "modelo": "deepseek-chat",
+    "modelo": "deepseek-v4-flash",
+    "esforco_raciocinio": "high",
     "temperatura": 0.2
   },
   "verificacao": {

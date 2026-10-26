@@ -1,31 +1,9 @@
-# Regras de Ouro — Análise de Dados (Python + SQL)
+# Regras de Ouro — Análise de Dados (Python + SQL) e Loop Engineering
 
-> Contrato de estudo e trabalho com dados.
-> Serve de guia para exercícios, projetos, consultas SQL, notebooks e scripts Python.
-> A **Parte IV** rege o agente de **Loop Engineering** (DeepSeek Flash) que este projeto desenvolve.
+> Contrato de estudo e trabalho com dados. A Parte IV rege o agente de Loop Engineering (DeepSeek Flash).
 >
-> George Herman Becker · Gestão em TI — Estácio
-> Início: 11/09/2026
->
-> Apoie este trabalho:
-> - PIX: `a8b68e14-edfe-4450-88f2-c2af4aca2a6c`
-> - Buy Me a Coffee: https://buymeacoffee.com/georgehbecker
-> - LinkedIn: https://www.linkedin.com/in/georgehbecker/
-
----
-
-## Por que este documento existe
-
-Estas regras são o "jeito certo de fazer" que dá consistência a tudo que este projeto produzir. O objetivo é um só: **transformar dados em respostas confiáveis, pelo caminho mais simples e honesto possível.**
-
-Uma regra parece exagerada? Ela existe porque, em algum projeto real, a falta dela custou caro (tempo, credibilidade ou dinheiro). Se encontrar uma exceção legítima, anote-a — o documento vive e evolui com o projeto.
-
-## De onde vieram estas regras (bússolas consultadas)
-
-- **Google — Regras de ML** (Martin Zinkevich): modelo de como um guia de regras deve ser — curto, numerado, direto, com o "porquê" de cada regra.
-- **Google — Boa análise de dados** (Patrick Riley): a espinha dorsal em três partes usada aqui — **postura** (como pensar), **processo** (como trabalhar) e **técnica** (o que fazer com os dados).
-- **Dimensões de qualidade de dados** (acurácia, completude, consistência, unicidade, validade, atualidade): o vocabulário padrão para julgar se um dado é bom.
-- **Boas práticas de engenharia e SQL**: código pequeno e testado; consultas legíveis e reutilizáveis.
+> George Herman Becker · Gestão em Tecnologia da Informação
+> Apoie: PIX `a8b68e14-edfe-4450-88f2-c2af4aca2a6c` · buymeacoffee.com/georgehbecker · linkedin.com/in/georgehbecker
 
 ---
 
@@ -108,23 +86,11 @@ Notebooks servem para explorar e aprender. O que virar rotina ou entrega vira `.
 
 ## Parte IV — Loop Engineering (o jeito de trabalhar do agente)
 
-> O coração deste projeto: um agente (DeepSeek Flash) que melhora sistemas em
-> **ciclos contínuos e verificáveis**. O ciclo completo:
-> ler o contrato → propor UMA hipótese pequena → aplicar a mudança → verificar →
-> medir a métrica → decidir (**ACEITO** mantém e atualiza a linha de base;
-> **REJEITADO** reverte na hora) → registrar no log → repetir até a meta.
+> Agente (DeepSeek Flash) que melhora sistemas em ciclos contínuos e verificáveis:
+> ler contrato → propor UMA hipótese pequena → aplicar → verificar → medir → decidir
+> (ACEITO mantém e atualiza a linha de base; REJEITADO reverte na hora) → registrar no log → repetir até a meta.
 >
-> Para o agente: seu prompt de operação é `meu-loop-agente/system_prompt.md` e seu
-> contrato é `meu-loop-agente/program.md`. Estas regras são a base dos dois.
-
-**Por que este modelo (as vantagens que o justificam):**
-- só entra mudança com número melhor — regressão silenciosa não passa;
-- reverter é sempre barato (hipótese pequena + ponto de retorno antes do ciclo);
-- decisão objetiva por critério escrito — não por opinião nem por "promessa" da IA;
-- histórico completo no log — o conhecimento atravessa sessões e pessoas;
-- escopo fechado e protegido — o agente tem autonomia porque o raio de ação é limitado;
-- ganho acumulado — cada aceite atualiza a linha de base; o avanço compõe;
-- custo e tempo controlados — limites de parada claros, sem loop infinito.
+> Prompt de operação: `meu-loop-agente/system_prompt.md`. Contrato: `meu-loop-agente/program.md`.
 
 **R24. Contrato antes do ciclo.**
 Objetivo, métrica principal, arquivos permitidos/proibidos, comandos de verificação e critérios de aceite/rejeição ficam escritos em `program.md` antes de qualquer mudança. O humano escreve e revisa; o agente lê e segue. Sem contrato, não há ciclo.
@@ -142,7 +108,7 @@ Comando falhou ou métrica não melhorou? Reverte na hora e registra como REJEIT
 Hipótese, arquivos alterados, métrica antes/depois, decisão e data vão para o `log.md`. É o log que permite continuar de onde parou — na mesma sessão ou meses depois.
 
 **R29. Escopo fechado.**
-O agente só modifica arquivos permitidos dentro de `workspace/`. `.env`, segredos, deploy e workflows são proibidos — e o git bloqueia o `.env` no commit e no envio. Autonomia vale porque o raio de ação é limitado.
+O agente só modifica arquivos permitidos dentro de `workspace/`. `.env`, segredos, deploy e workflows são proibidos.
 
 **R30. Ponto de retorno antes de cada ciclo.**
 Commit antes de mexer (ou, no mínimo, o estado anterior registrado). Reverter precisa ser um comando, nunca uma arqueologia.
@@ -154,39 +120,16 @@ Critérios explícitos: meta atingida, número máximo de iterações, rejeiçõ
 Para o DeepSeek Flash: temperatura baixa (0.2–0.3), instruções específicas (listas e comandos exatos — o modelo pode ignorar instruções vagas) e contrato curto. Uma hipótese por ciclo, sempre no mesmo formato: previsível, repetível, auditável.
 
 **R33. Idioma de trabalho: português do Brasil.**
-Tudo que o agente escreve — resposta no chat, entrada no log, mensagem de commit,
-comentário no código, aviso de erro — sai em **português do Brasil**. Nunca responder
-em outro idioma: nem uma frase, nem um título, nem um caractere solto por engano.
-Nome técnico consagrado (commit, log, deploy, pipeline, branch) pode ficar como está;
-a frase em volta é em português. Única exceção: quando o próprio usuário pedir outro
-idioma. Fora disso, o padrão é sempre pt-BR.
+Tudo que o agente escreve — resposta no chat, entrada no log, mensagem de commit, comentário no código, aviso de erro — sai em **português do Brasil**. Nunca responder em outro idioma: nem uma frase, nem um título, nem um caractere solto por engano. Nome técnico consagrado (commit, log, deploy, pipeline, branch) pode ficar como está; a frase em volta é em português. Única exceção: quando o próprio usuário pedir outro idioma. Fora disso, o padrão é sempre pt-BR.
 
 **R34. `.env` em todo projeto, sem exceção.**
-Todo projeto tem `.env` (local, nunca versionado) e `.env.example` (modelo, versionado).
-O template único é `%USERPROFILE%\.copilot\templates\env\` e a cópia sai do ajudante
-`novo-env.ps1`, que **nunca sobrescreve** um `.env` existente, ajusta `PROJETO_NOME` e
-**garante a proteção no `.gitignore` antes** de criar o arquivo. Segredo espalhado sem
-proteção é segredo a um `git add -A` de vazar — e chave vazada vaza para sempre.
+Todo projeto tem `.env` (local, nunca versionado) e `.env.example` (modelo, versionado). Template e cópia: `novo-env.ps1` (nunca sobrescreve `.env` existente; garante a proteção no `.gitignore` antes de criar o arquivo). Segredo sem proteção está a um `git add -A` de vazar.
 
 **R35. Saber qual modelo está respondendo.**
-Antes de culpar a sessão por lentidão, identifique o modelo: o script
-`%USERPROFILE%\.copilot\scripts\modelo-ativo.ps1` mostra, em segundos e sem rede, o
-modelo selecionado e o último que respondeu. Hoje o modelo é o **deepseek-v4-flash**,
-que às vezes demora: resposta longa, muitos passos de ferramenta e leitura de arquivo
-grande custam tempo. Em tarefa grande, avise o usuário e prefira passos poucos e
-direcionados — economia de contexto é o que mais acelera.
+Antes de culpar a sessão por lentidão, identifique o modelo (`modelo-ativo.ps1`). Modelo atual: **deepseek-v4-flash**. Em tarefa grande, avise o usuário e prefira passos poucos e direcionados — economia de contexto é o que mais acelera.
 
 **R36. Chave de API só na máquina local, nunca em arquivo versionado.**
-Nenhum valor de chave — DeepSeek, OpenAI, Google, Hugging Face, token, senha, DSN ou
-chave privada — é escrito em `.env.example`, README, código, issue, print ou log. O
-`.env` é local e não sobe, então preencher ali é legítimo; ainda assim, o preferível é a
-**variável de ambiente do usuário do Windows** (escopo `User`), que sobrevive a apagar o
-projeto. O código lê com `os.getenv` (o `load_dotenv` não sobrescreve variável já
-definida), então nada depende do arquivo ter a chave. Nunca imprimir o valor em resposta,
-log ou commit; nunca commitar `.env`; nunca usar `git add -f` em arquivo de segredo.
-Ferramentas: `segredos.ps1 -Listar` (só nomes), `-Definir NOME` (grava sem exibir),
-`-ConferirArquivos` (audita) e `-MigrarArquivos` (move para o ambiente sem descartar
-valor em conflito).
+Nenhum valor de chave — DeepSeek, OpenAI, Google, Hugging Face, token, senha, DSN ou chave privada — em `.env.example`, README, código, issue, print ou log. `.env` é local e pode guardar o valor; o preferível é a variável de ambiente do usuário do Windows (escopo `User`). O código lê com `os.getenv`. Nunca imprimir o valor em resposta, log ou commit; nunca commitar `.env`; nunca usar `git add -f` em arquivo de segredo. Ferramentas: `segredos.ps1 -Listar` (só nomes), `-Definir NOME` (grava sem exibir), `-ConferirArquivos` (audita), `-MigrarArquivos` (move para o ambiente sem descartar valor em conflito).
 
 ---
 
@@ -209,27 +152,8 @@ valor em conflito).
 - Pastas e nomes padronizados desde o primeiro dia; uma convenção única para todo o projeto.
 - Fonte única de verdade para regras e limites (arquivo de configuração + `.env`).
 - Segredos e caminhos locais só no `.env`; o `.env.example` (modelo, sem segredos) é o único arquivo `.env*` versionado.
-
-> **REGRA INEGOCIÁVEL — nenhum arquivo VERSIONADO tem valor de chave.**
-> O `.env` é local, nunca versionado, e **pode** guardar o valor da chave; o preferível,
-> porém, é a variável de ambiente do usuário do Windows (escopo `User`), que sobrevive a
-> apagar o projeto. Em `.env.example`, README, código, issue, print ou log: nunca valor.
-> O `.env` pertence ao dono: não altere, comente, migre nem apague o conteúdo por conta
-> própria (`segredos.ps1 -MigrarArquivos` só a pedido explícito).
-> Segredo que vaza para o git vaza para sempre: o histórico guarda tudo, mesmo depois de apagar.
-> Proteção em camadas:
-> 1. o `.gitignore` ignora `.env` e suas variações (`.env.*`);
-> 2. antes de todo `git add`, conferir com `git status` que nenhum arquivo de segredo aparece na lista;
-> 3. se aparecer, parar e tirar do índice com `git rm --cached .env` antes do commit;
-> 4. nunca usar `git add -f` (forçar) em arquivo de segredo;
-> 5. gancho de pré-commit ativo (`.githooks/pre-commit`) que recusa o commit se qualquer `.env` aparecer — funciona mesmo com `git add -f`;
-> 6. gancho de pré-push ativo (`.githooks/pre-push`) que recusa o ENVIO se algum commit da fila contiver `.env` — segunda barreira, pega até commit que tenha burlado a primeira;
-> 7. auditoria com `segredos.ps1`: `-Listar` mostra as chaves do ambiente (só nomes), `-ConferirArquivos` acusa qualquer valor de chave que tenha sobrado em arquivo e `-MigrarArquivos` move para o ambiente **sem nunca descartar** (em conflito, guarda como `<NOME>_<PROJETO>`);
-> 8. chave exposta é chave queimada: na dúvida, revogar na origem e gerar outra.
-
-- **Consistência viva.** As regras globais do usuário ficam em `%USERPROFILE%\.copilot\instructions\` (idioma pt-BR, `.env` em todo projeto, identificação do modelo ativo) e valem em qualquer workspace — as R33, R34, R35 e R36 deste documento apontam para elas.
-- **Kit de proteção global.** Os ganchos do git saem do template `%USERPROFILE%\.copilot\templates\githooks\` e são instalados (ou atualizados) com `%USERPROFILE%\.copilot\scripts\instalar-hooks.ps1 -Destino "D:\Projetos" -Todos`. O instalador grava os ganchos em LF, registra `.githooks/* text eol=lf` no `.gitattributes` do projeto e aponta `core.hooksPath` para `.githooks`. Os ganchos rodam em sh + awk: no Windows, fim de linha CRLF faz o `sh` falhar — por isso o LF é obrigatório.
-
+- Proteção de segredos em camadas: `.gitignore` ignora `.env` e variações; conferir `git status` antes de todo `git add`; `git rm --cached .env` se aparecer; nunca `git add -f` em segredo; ganchos de pré-commit e pré-push ativos (`.githooks/`) recusam commit e envio; auditoria com `segredos.ps1`. Chave exposta é chave queimada: na dúvida, revogar na origem.
+- Regras globais do usuário (pt-BR, `.env` em todo projeto, modelo ativo) ficam em `%USERPROFILE%\.copilot\instructions\` e valem em qualquer workspace. R33–R36 apontam para elas.
 - Git: commits pequenos e descritivos, **somente após teste real com resultado positivo**. Nunca versionar `.env`, dados brutos grandes ou caches.
 - Backup antes de operação destrutiva (conversão, sobrescrita, reorganização), com data no nome e política de retenção. Testar a restauração: backup que não volta não é backup.
 - Recursos da máquina são finitos: uma tarefa pesada por vez, memória conferida antes de scans grandes.

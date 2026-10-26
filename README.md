@@ -10,8 +10,8 @@ ferramentas de verificação e agente), pronto para receber um sistema alvo e ro
 ---
 
 **Autor:** George Herman Becker
-**Gestor em TI — Estácio**
-**Início:** 11/09/2026
+**Gestão em Tecnologia da Informação**
+
 
 **Apoie o autor:**
 - **PIX:** `a8b68e14-edfe-4450-88f2-c2af4aca2a6c`

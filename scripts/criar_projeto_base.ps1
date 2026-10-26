@@ -25,6 +25,13 @@ Copy-Item "$base\.env.example"             "$dest\.env.example"
 Copy-Item "$base\.env"                     "$dest\.env"
 Copy-Item "$base\README.md"                "$dest\README.md"
 Copy-Item "$base\docs\REGRAS_DE_OURO.md"   "$dest\docs\REGRAS_DE_OURO.md"
+Copy-Item "$base\docs\GUIA_NOVO_PROJETO.md" "$dest\docs\GUIA_NOVO_PROJETO.md"
+Copy-Item "$base\.gitattributes"           "$dest\.gitattributes"
+Copy-Item "$base\requirements.txt"         "$dest\requirements.txt"
+# O contrato do Loop e os agentes do Copilot fazem parte da base: sem eles o
+# projeto novo nasce sem regra de iteracao e sem o agente padrao.
+Copy-Item "$base\meu-loop-agente"          "$dest\meu-loop-agente" -Recurse
+Copy-Item "$base\.github"                  "$dest\.github" -Recurse
 foreach ($gancho in "pre-commit", "pre-push") {
     if (-not (Test-Path "$dest\.githooks\$gancho")) { throw "Gancho ausente na base de origem: .githooks\$gancho (confira o projeto_loop)" }
 }
@@ -34,7 +41,23 @@ foreach ($p in "data\raw", "data\processed", "data\descartados", "notebooks") {
 
 Write-Host "[2/5] Ajustando o nome do projeto nos textos ..."
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-foreach ($f in "$dest\.env", "$dest\.env.example", "$dest\README.md", "$dest\docs\REGRAS_DE_OURO.md") {
+$textos = @(
+    "$dest\.env",
+    "$dest\.env.example",
+    "$dest\README.md",
+    "$dest\docs\REGRAS_DE_OURO.md",
+    "$dest\docs\GUIA_NOVO_PROJETO.md"
+)
+# O contrato do loop e o agente do .github tambem citam o nome antigo; se ficarem
+# com "projeto_loop" dentro, o projeto novo aponta para a pasta errada.
+foreach ($pasta in "$dest\meu-loop-agente", "$dest\.github") {
+    if (Test-Path $pasta) {
+        $textos += Get-ChildItem $pasta -Recurse -File -Include *.md, *.json, *.py, *.yml, *.yaml -ErrorAction SilentlyContinue |
+            ForEach-Object { $_.FullName }
+    }
+}
+foreach ($f in $textos) {
+    if (-not (Test-Path $f)) { continue }
     $t = [System.IO.File]::ReadAllText($f, $utf8)
     $t = $t.Replace("projeto_loop", $Nome)
     $t = $t.Replace("Projeto Loop", $Titulo)
