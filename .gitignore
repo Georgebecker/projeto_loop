@@ -3,6 +3,7 @@
 .env
 .env.*
 !.env.example
+*.key
 .venv/
 venv/
 
@@ -31,7 +32,8 @@ logs/
 *.log
 
 # ---- IDE / SO ----
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 .DS_Store
 Thumbs.db

@@ -1,0 +1,6 @@
+{
+  "copilot-models.routingStrategy": "failover",
+  "copilot-models.failoverModels": {
+    "deepseek-flash": "gpt-4o"
+  }
+}
