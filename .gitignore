@@ -1,23 +1,12 @@
-# ---- Ambiente e segredos ----
-# .env NUNCA pode ir para o git (regra de ouro): guarda chaves, senhas e caminhos.
+# ---- Segredos (o .env nunca entra no git) ----
 .env
 .env.*
 !.env.example
 *.key
+
+# ---- Ambiente virtual ----
 .venv/
 venv/
-
-# ---- Dados (nunca versionar dados) ----
-data/raw/*
-data/processed/*
-data/descartados/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!data/descartados/.gitkeep
-*.parquet
-*.jsonl
-*.sqlite
-*.db
 
 # ---- Python ----
 __pycache__/
@@ -26,8 +15,11 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# ---- Saídas e logs ----
-saidas/
+# ---- Dados e saídas que não se versionam ----
+*.parquet
+*.jsonl
+*.sqlite
+*.db
 logs/
 *.log
 

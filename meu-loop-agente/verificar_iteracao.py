@@ -295,8 +295,9 @@ def cmd_estado(_args) -> int:
 
     info("Loop Engineering — estado")
     info("=" * 42)
-    info("Métrica principal: " + str(metrica.get("nome", "(sem nome)"))
-         + " (" + str(metrica.get("unidade", "sem unidade")) + ")")
+    nome_metrica = str(metrica.get("nome") or "(não definida)")
+    unidade_metrica = str(metrica.get("unidade") or "sem unidade")
+    info("Métrica principal: " + nome_metrica + " (" + unidade_metrica + ")")
     info("Direção: " + ("menor é melhor" if regra_menor else "maior é melhor"))
 
     valor_inicial = baseline.get("valor_inicial")

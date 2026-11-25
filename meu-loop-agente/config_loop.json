@@ -6,21 +6,16 @@
   },
   "verificacao": {
     "diretorio_de_trabalho": "workspace",
-    "comandos": [
-      "npm run lint",
-      "npm run typecheck",
-      "npm run test",
-      "npm run build"
-    ],
+    "comandos": [],
     "parar_no_primeiro_erro": true,
     "timeout_segundos": 900
   },
   "metrica": {
-    "nome": "Tamanho do bundle inicial da homepage",
-    "unidade": "kB",
+    "nome": "",
+    "unidade": "",
     "direcao": "menor_melhor",
-    "comando": "npm run analyze",
-    "regex": "First Load JS shared by all\\s+([0-9]+(?:[.,][0-9]+)?)\\s*kB",
+    "comando": "",
+    "regex": "",
     "grupo": 1
   },
   "limites": {

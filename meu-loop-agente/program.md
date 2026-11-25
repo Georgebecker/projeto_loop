@@ -1,54 +1,43 @@
-# Loop Program — redução do bundle inicial (exemplo com Next.js)
+# Loop Program — contrato do agente
 
-> Este arquivo é o CONTRATO do agente. Só o humano altera.
-> Os números ficam em `baseline.json`; comandos e medição, em `config_loop.json`.
-> Mantenha os três coerentes entre si.
+> Este arquivo é o CONTRATO. Só o humano altera.
+> Os números ficam em `baseline.json`; comandos e leitura da métrica, em `config_loop.json`.
+> Enquanto restar um campo entre `<...>`, o ciclo não começa.
 
 ## OBJETIVO
 
-Reduzir o tamanho do bundle inicial da homepage em pelo menos 8%, sem quebrar
-funcionalidades críticas.
+<Uma frase: o que deve melhorar neste sistema e a partir de onde. Ex.: reduzir o tempo
+médio de resposta do relatório de 2,4 s para no máximo 2,1 s.>
 
 ## BASELINE E META
 
 - Fonte dos números: `baseline.json` (valor inicial, melhor valor, meta).
-- Meta de exemplo: 312 kB -> 287 kB (redução de 8%).
+- Meta: <ex.: melhorar 10% em relação ao valor inicial>.
 
 ## ARQUIVOS PERMITIDOS (o agente só mexe aqui)
 
-- `workspace/app/**`
-- `workspace/components/**`
-- `workspace/lib/**`
-- `workspace/package.json`
+- `workspace/**`
 
 ## ARQUIVOS PROIBIDOS
 
-- `infra/**`
-- `scripts/deploy/**`
-- `.github/workflows/**`
-- `.env`, segredos, credenciais
 - Qualquer caminho fora de `workspace/`
+- `.env`, segredos, credenciais
+- `.github/**`, `.githooks/**`, `docs/**` e os arquivos do próprio loop
 
 ## COMANDOS DE VERIFICAÇÃO (obrigatórios)
 
-- Fonte de máquina: `config_loop.json` -> `verificacao.comandos` (não duplicar aqui, para não divergir).
-- Conteúdo atual (exemplo): `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`.
+- Fonte de máquina: `config_loop.json` -> `verificacao.comandos` (não duplicar aqui).
+- Exemplo: `python -m pytest -q` e `python -m ruff check .`
 
 ## MÉTRICA PRINCIPAL
 
-- Nome: tamanho do bundle inicial da homepage (kB).
-- Direção: menor é melhor.
-- Comando e leitura do número: `config_loop.json` -> `metrica`.
-
-## MÉTRICAS SECUNDÁRIAS (não podem piorar)
-
-- Tamanho do vendor chunk.
-- Regressão visual zero nas telas críticas.
+- Fonte de máquina: `config_loop.json` -> `metrica` (nome, unidade, direção, comando e regex).
+- Direção: `menor_melhor` ou `maior_melhor`.
 
 ## CRITÉRIO DE ACEITE
 
 - Todos os comandos de verificação passam; E
-- A métrica principal melhora (menor que o melhor valor registrado).
+- A métrica principal melhora em relação ao melhor valor registrado.
 
 ## CRITÉRIO DE REJEIÇÃO
 
@@ -60,10 +49,9 @@ funcionalidades críticas.
 - Uma hipótese por iteração.
 - Diff pequeno (menos de 50 linhas).
 - Reverter imediatamente o que for rejeitado.
-- Registrar cada iteração no `log.md` (hipótese, arquivos, métricas, decisão).
+- Registrar cada iteração no `log.md`.
 
 ## LIMITES DE PARADA
 
-- Máximo: 20 iterações (fonte de máquina: `config_loop.json` -> `limites`).
-- Parada antecipada: meta atingida OU 5 rejeições consecutivas OU falta de
-  hipóteses plausíveis.
+- Máximo de iterações e de rejeições seguidas: `config_loop.json` -> `limites`.
+- Parada antecipada: meta atingida ou falta de hipóteses plausíveis.

@@ -30,7 +30,7 @@ Só afirme o que foi verificado. Nada de "deve estar certo" sem olhar o dado; na
 perguntar → coletar → **validar** (o dado é o que parece?) → **descrever** (o que ele diz, com neutralidade?) → **avaliar** (isso é bom ou ruim, e para quem?). Separar essas etapas evita enxergar só o que se espera ver.
 
 **R7. Valide antes de confiar.**
-Encoding, formato, tipos, nulos, duplicatas, amostra visual. Dado não validado não entra em análise nem em `data/processed/`.
+Encoding, formato, tipos, nulos, duplicatas, amostra visual. Dado não validado não entra em análise nem na camada tratada.
 
 **R8. Meça duas vezes.**
 Calcule a mesma métrica por caminhos diferentes (ou fontes diferentes). Se os números discordam, há bug ou suposição errada — melhor descobrir agora.
@@ -143,8 +143,8 @@ Nenhum valor de chave — DeepSeek, OpenAI, Google, Hugging Face, token, senha, 
 - **Atualidade:** o dado corresponde ao período que interessa à análise?
 
 **Fluxo imutável do pipeline:** bruto → tratado/validado → usado.
-- `data/raw/` guarda o dado como veio do mundo; não se altera (é a prova original).
-- `data/processed/` só recebe o que passou no checklist e ficou documentado.
+- A camada bruta guarda o dado como veio do mundo; não se altera (é a prova original).
+- A camada tratada só recebe o que passou no checklist e ficou documentado.
 - Nada se apaga: o que não servir vai para descarte, decidido com calma.
 
 ## Arquitetura e organização do projeto

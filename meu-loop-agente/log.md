@@ -7,11 +7,11 @@
 <!-- Exemplo de entrada (o comando `registrar` gera neste formato):
 
 ## Iteração 1
-- **Hipótese**: substituir a biblioteca `moment.js` por `date-fns`
-- **Arquivos alterados**: `workspace/lib/date.ts`, `workspace/package.json`
-- **Métrica antes**: 312 kB
-- **Métrica depois**: 298 kB
-- **Melhoria**: 4.49%
+- **Hipótese**: trocar a consulta linha a linha (N+1) por um único join
+- **Arquivos alterados**: `workspace/relatorio.py`
+- **Métrica antes**: 2400 ms
+- **Métrica depois**: 1850 ms
+- **Melhoria**: 22.92%
 - **Comandos passaram**: Sim
 - **Decisão**: ACEITO
 - **Data/hora**: 2026-09-11T21:00:00Z

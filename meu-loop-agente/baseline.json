@@ -1,7 +1,7 @@
 {
   "valor_inicial": null,
   "melhor_valor": null,
-  "meta_percentual": 8.0,
+  "meta_percentual": 10.0,
   "progresso": {
     "iteracao_atual": 0,
     "aceitos": 0,

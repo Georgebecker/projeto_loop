@@ -17,12 +17,14 @@ $dest = Join-Path $Destino $Nome
 if (Test-Path $dest) { throw "Ja existe: $dest" }
 
 Write-Host "[1/5] Copiando arquivos base para $dest ..."
-New-Item -ItemType Directory -Force -Path $dest, "$dest\docs", "$dest\data\raw", "$dest\data\processed", "$dest\data\descartados", "$dest\notebooks" | Out-Null
+New-Item -ItemType Directory -Force -Path $dest, "$dest\docs" | Out-Null
 Copy-Item "$base\LICENSE"                  "$dest\LICENSE"
 Copy-Item "$base\.gitignore"               "$dest\.gitignore"
 Copy-Item "$base\.githooks"                "$dest\.githooks" -Recurse
 Copy-Item "$base\.env.example"             "$dest\.env.example"
-Copy-Item "$base\.env"                     "$dest\.env"
+# O .env e local e pode nao existir num clone limpo: nesse caso nasce do exemplo.
+if (Test-Path "$base\.env") { Copy-Item "$base\.env" "$dest\.env" }
+else { Copy-Item "$base\.env.example" "$dest\.env" }
 Copy-Item "$base\README.md"                "$dest\README.md"
 Copy-Item "$base\docs\REGRAS_DE_OURO.md"   "$dest\docs\REGRAS_DE_OURO.md"
 Copy-Item "$base\docs\GUIA_NOVO_PROJETO.md" "$dest\docs\GUIA_NOVO_PROJETO.md"
@@ -32,11 +34,8 @@ Copy-Item "$base\requirements.txt"         "$dest\requirements.txt"
 # projeto novo nasce sem regra de iteracao e sem o agente padrao.
 Copy-Item "$base\meu-loop-agente"          "$dest\meu-loop-agente" -Recurse
 Copy-Item "$base\.github"                  "$dest\.github" -Recurse
-foreach ($gancho in "pre-commit", "pre-push") {
+foreach ($gancho in "pre-commit", "commit-msg", "pre-push") {
     if (-not (Test-Path "$dest\.githooks\$gancho")) { throw "Gancho ausente na base de origem: .githooks\$gancho (confira o projeto_loop)" }
-}
-foreach ($p in "data\raw", "data\processed", "data\descartados", "notebooks") {
-    New-Item -ItemType File -Path "$dest\$p\.gitkeep" | Out-Null
 }
 
 Write-Host "[2/5] Ajustando o nome do projeto nos textos ..."
@@ -64,7 +63,7 @@ foreach ($f in $textos) {
     [System.IO.File]::WriteAllText($f, $t, $utf8)
 }
 
-Write-Host "[3/5] Iniciando git + ganchos de protecao (pre-commit + pre-push) ..."
+Write-Host "[3/5] Iniciando git + ganchos de protecao (commit, mensagem e push) ..."
 Push-Location $dest
 try {
     git init | Out-Null

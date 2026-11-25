@@ -1,5 +1,5 @@
 ---
-description: "Use when trabalhando no Projeto Loop: agente de desenvolvimento com modelo deepseek-v4-flash, esforço alto. Triggers: projeto_loop, Loop Engineering, meu-loop-agente, program.md, config_loop.json, baseline.json, log.md, verificar_iteracao.py, workspace, Regras de Ouro."
+description: "Use quando estiver trabalhando no Projeto Loop: agente de desenvolvimento com modelo deepseek-v4-flash, esforço alto. Gatilhos: projeto_loop, Loop Engineering, meu-loop-agente, program.md, config_loop.json, baseline.json, log.md, verificar_iteracao.py, workspace, Regras de Ouro."
 name: "DeepSeek Flash"
 model: "DeepSeek-V4.1-Flash-1017"
 reasoning-effort: high
